@@ -24,6 +24,19 @@ describe('Import KeePass xml', () => {
         await expect(() => readKeePassData(new File([' '], 'corrupted'))).rejects.toThrow();
     });
 
+    it('should handle missing timestamps gracefully', async () => {
+        const sourceData = fs.readFileSync(__dirname + '/mocks/keepass.xml', 'utf-8');
+        const entryTimesPattern =
+            /<Times>\s*<LastModificationTime>2023-05-02T13:31:16Z<\/LastModificationTime>[\s\S]*?<\/Times>/;
+        const sanitizedData = sourceData.replace(entryTimesPattern, '');
+        const file = new File([sanitizedData], 'keepass-missing-times.xml');
+        const { vaults } = await readKeePassData(file);
+
+        const loginItem = deobfuscateItem(vaults[0].items[0]) as unknown as ItemImportIntent<'login'>;
+        expect(loginItem.createTime).toBeUndefined();
+        expect(loginItem.modifyTime).toBeUndefined();
+    });
+
     it('should extract vaults from groups', () => {
         expect(payload.vaults.length).toEqual(5);
         expect(payload.vaults[0].name).toEqual('Group A');
@@ -196,6 +209,16 @@ describe('Import KeePass xml', () => {
             );
             expect(item.createTime).toBeUndefined();
             expect(item.modifyTime).toBeUndefined();
+        });
+
+        it('should ignore malformed timestamps on entries and groups', () => {
+            const modernTotp = deobfuscateItem(group.items[0]) as unknown as ItemImportIntent<'login'>;
+            const legacyTotp = deobfuscateItem(group.items[1]) as unknown as ItemImportIntent<'login'>;
+
+            expect(modernTotp.createTime).toBeUndefined();
+            expect(modernTotp.modifyTime).toBeUndefined();
+            expect(legacyTotp.createTime).toBeUndefined();
+            expect(legacyTotp.modifyTime).toBeUndefined();
         });
     });
 });
