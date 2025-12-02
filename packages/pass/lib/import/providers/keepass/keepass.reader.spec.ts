@@ -39,6 +39,9 @@ describe('Import KeePass xml', () => {
 
         const loginItem = deobfuscateItem(groupA.items[0]) as unknown as ItemImportIntent<'login'>;
 
+        expect(loginItem.createTime).toEqual(Math.floor(new Date('2023-05-02T08:55:14Z').getTime() / 1000));
+        expect(loginItem.modifyTime).toEqual(Math.floor(new Date('2023-05-02T13:31:16Z').getTime() / 1000));
+
         expect(loginItem.type).toEqual('login');
         expect(loginItem.metadata.name).toEqual('Login item with note');
         expect(loginItem.metadata.note).toEqual('Login item');
@@ -50,8 +53,6 @@ describe('Import KeePass xml', () => {
         expect(loginItem.content.totpUri).toEqual(
             'otpauth://totp/Entry%20A:nobodyA%40proton.me?issuer=Entry%20A&secret=VZKDI2A4UP2NG5BB&algorithm=SHA1&digits=6&period=30'
         );
-        expect(loginItem.createTime).toEqual(1683017714);
-        expect(loginItem.modifyTime).toEqual(1683034276);
         expect(loginItem.extraFields).toEqual([
             {
                 fieldName: 'Hidden 1',
