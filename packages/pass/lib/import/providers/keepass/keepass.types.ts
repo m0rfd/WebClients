@@ -9,7 +9,12 @@ export type KeePassCustomFields = KeePassField[];
 type KeePassTimes = {
     CreationTime?: string;
     LastModificationTime?: string;
-};
+    LastAccessTime?: string;
+    ExpiryTime?: string;
+    Expires?: string;
+    UsageCount?: string;
+    LocationChanged?: string;
+} & Record<string, Maybe<string>>;
 
 export type KeePassEntry = {
     Times?: KeePassTimes;

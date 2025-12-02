@@ -43,6 +43,11 @@ const getEpochSeconds = (isoDate?: string): Maybe<number> => {
     return Math.floor(timestamp / 1000);
 };
 
+const extractEntryTimestamps = (times?: KeePassEntry['Times']) => ({
+    createTime: getEpochSeconds(times?.CreationTime),
+    modifyTime: getEpochSeconds(times?.LastModificationTime),
+});
+
 const entryToItem = async (entry: KeePassEntry): Promise<ItemImportIntent<'login'>> => {
     const entryString = Array.isArray(entry.String) ? entry.String : [entry.String];
     const item = entryString.reduce<KeePassItem>(
@@ -91,8 +96,7 @@ const entryToItem = async (entry: KeePassEntry): Promise<ItemImportIntent<'login
         { customFields: [] }
     );
 
-    const createTime = getEpochSeconds(entry.Times?.CreationTime);
-    const modifyTime = getEpochSeconds(entry.Times?.LastModificationTime);
+    const { createTime, modifyTime } = extractEntryTimestamps(entry.Times);
 
     return importLoginItem({
         name: item.name,
