@@ -34,6 +34,15 @@ const formatOtpAuthUriFromLegacyTotpDefinition = (item: KeePassItem): Maybe<stri
 const formatOtpAuthUri = (item: KeePassItem): Maybe<string> =>
     isLegacyTotpDefinition(item) ? formatOtpAuthUriFromLegacyTotpDefinition(item) : item.otpauth;
 
+const getEpochSeconds = (isoDate?: string): Maybe<number> => {
+    if (!isoDate) return undefined;
+
+    const timestamp = new Date(isoDate).getTime();
+    if (Number.isNaN(timestamp)) return undefined;
+
+    return Math.floor(timestamp / 1000);
+};
+
 const entryToItem = async (entry: KeePassEntry): Promise<ItemImportIntent<'login'>> => {
     const entryString = Array.isArray(entry.String) ? entry.String : [entry.String];
     const item = entryString.reduce<KeePassItem>(
@@ -82,6 +91,9 @@ const entryToItem = async (entry: KeePassEntry): Promise<ItemImportIntent<'login
         { customFields: [] }
     );
 
+    const createTime = getEpochSeconds(entry.Times?.CreationTime);
+    const modifyTime = getEpochSeconds(entry.Times?.LastModificationTime);
+
     return importLoginItem({
         name: item.name,
         note: item.note,
@@ -89,6 +101,8 @@ const entryToItem = async (entry: KeePassEntry): Promise<ItemImportIntent<'login
         urls: [item.url],
         totp: formatOtpAuthUri(item),
         extraFields: item.customFields,
+        createTime,
+        modifyTime,
         ...(await getEmailOrUsername(item.username)),
     });
 };
