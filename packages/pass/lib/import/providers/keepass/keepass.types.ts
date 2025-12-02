@@ -6,7 +6,13 @@ type KeePassField = Maybe<{ Key: string; Value: KeePassEntryValue }>;
 
 export type KeePassCustomFields = KeePassField[];
 
+type KeePassTimes = {
+    CreationTime?: string;
+    LastModificationTime?: string;
+};
+
 export type KeePassEntry = {
+    Times?: KeePassTimes;
     String:
         | [
               { Key: 'Title'; Value: KeePassEntryValue },
@@ -22,6 +28,7 @@ export type KeePassEntry = {
 
 export type KeePassGroup = {
     Name: string;
+    Times?: KeePassTimes;
     Entry?: MaybeArray<KeePassEntry>;
     Group?: MaybeArray<KeePassGroup>;
 };

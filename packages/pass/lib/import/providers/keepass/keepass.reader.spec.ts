@@ -50,6 +50,8 @@ describe('Import KeePass xml', () => {
         expect(loginItem.content.totpUri).toEqual(
             'otpauth://totp/Entry%20A:nobodyA%40proton.me?issuer=Entry%20A&secret=VZKDI2A4UP2NG5BB&algorithm=SHA1&digits=6&period=30'
         );
+        expect(loginItem.createTime).toEqual(1683017714);
+        expect(loginItem.modifyTime).toEqual(1683034276);
         expect(loginItem.extraFields).toEqual([
             {
                 fieldName: 'Hidden 1',
@@ -91,6 +93,8 @@ describe('Import KeePass xml', () => {
         expect(loginItem.content.password).toEqual('');
         expect(loginItem.content.urls).toEqual([]);
         expect(loginItem.content.totpUri).toEqual('');
+        expect(loginItem.createTime).toEqual(1683034144);
+        expect(loginItem.modifyTime).toEqual(1683034197);
         expect(loginItem.extraFields).toEqual([]);
         expect(loginItem.platformSpecific).toBeUndefined();
         expect(loginItem.trashed).toEqual(false);
@@ -110,6 +114,8 @@ describe('Import KeePass xml', () => {
         expect(loginItem.content.password).toEqual('a bbbb c ');
         expect(loginItem.content.urls).toEqual([]);
         expect(loginItem.content.totpUri).toEqual('');
+        expect(loginItem.createTime).toEqual(1683019502);
+        expect(loginItem.modifyTime).toEqual(1683034108);
         expect(loginItem.extraFields).toEqual([]);
         expect(loginItem.platformSpecific).toBeUndefined();
         expect(loginItem.trashed).toEqual(false);
@@ -129,6 +135,8 @@ describe('Import KeePass xml', () => {
         expect(loginItem1.content.password).toEqual('proton123');
         expect(loginItem1.content.urls).toEqual(['https://account.proton.me/']);
         expect(loginItem1.content.totpUri).toEqual('');
+        expect(loginItem1.createTime).toEqual(1683034217);
+        expect(loginItem1.modifyTime).toEqual(1683034268);
         expect(loginItem1.extraFields).toEqual([]);
         expect(loginItem1.platformSpecific).toBeUndefined();
         expect(loginItem1.trashed).toEqual(false);
@@ -143,6 +151,8 @@ describe('Import KeePass xml', () => {
         expect(loginItem2.content.password).toEqual('proton123');
         expect(loginItem2.content.urls).toEqual([]);
         expect(loginItem2.content.totpUri).toEqual('');
+        expect(loginItem2.createTime).toEqual(1683017714);
+        expect(loginItem2.modifyTime).toEqual(1683019467);
         expect(loginItem2.extraFields).toEqual([
             {
                 fieldName: 'Custom',
@@ -173,6 +183,8 @@ describe('Import KeePass xml', () => {
             expect(item.content.totpUri).toEqual(
                 'otpauth://totp/Modern%20TOTP%20definition:none?issuer=Modern%20TOTP%20definition&secret=5KO67YMS2FHKA627&algorithm=SHA1&digits=8&period=42'
             );
+            expect(item.createTime).toBeUndefined();
+            expect(item.modifyTime).toBeUndefined();
         });
 
         it('should extract legacy TOTP definition', () => {
@@ -181,6 +193,8 @@ describe('Import KeePass xml', () => {
             expect(item.content.totpUri).toEqual(
                 'otpauth://totp/Legacy%20TOTP%20definition:none?issuer=Legacy%20TOTP%20definition&secret=AU2HMGCJYPNI2WZT&algorithm=SHA1&digits=8&period=42'
             );
+            expect(item.createTime).toBeUndefined();
+            expect(item.modifyTime).toBeUndefined();
         });
     });
 });
